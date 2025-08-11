@@ -13,20 +13,6 @@ services:
       - ENVIRONMENT=development
     volumes:
       - .:/app
-    networks:
-      - paypal-network
-
-  # OpenTelemetry Collector
-  otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.89.0
-    command: ["--config=/etc/otel-collector-config.yaml"]
-    volumes:
-      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
-    ports:
-      - "4317:4317"   # OTLP gRPC receiver
-      - "4318:4318"   # OTLP HTTP receiver
-    networks:
-      - paypal-network
 
 networks:
   paypal-network:
